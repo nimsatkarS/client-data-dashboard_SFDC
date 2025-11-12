@@ -1,0 +1,79 @@
+<template>
+            <h2 class="slds-text-heading_large slds-text-align_center">Client Detail</h2>
+
+    <lightning-layout horizontal-align="center" size="" class="slds-box">
+        <lightning-layout-item>
+            <lightning-layout multiple-rows horizontal-align="center" size="4" class="slds-m-around_small">
+
+                <!-- Name Detail -->
+                <lightning-layout-item class="slds-m-around_small">
+                    <lightning-input label="First-Name" placeholder="First Name.." value={fname} onchange={handleFnameChange}></lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item class="slds-m-around_small">
+                <lightning-input label="Middle-Name" placeholder="Middle Name.."  value={mname} onchange={handleMnameChange}></lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item class="slds-m-around_small">
+                <lightning-input label="Last-Name" placeholder="Last Name.."  value={lname} onchange={handleLnameChange}></lightning-input>
+                </lightning-layout-item>
+
+                <!-- Contact -->
+                <lightning-layout horizontal-align="center" size="9" class="slds-m-around_small slds-size_1-of-1">
+                <lightning-layout-item size="3" class="slds-m-around_small">
+                   <lightning-input label="Email" placeholder="Email.."  value={emial} onchange={handleEmailChange}></lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="3" class="slds-m-around_small ">
+                    <lightning-input label="Contact" placeholder="Contact.."  value={phone} onchange={handlePhoneChange}></lightning-input>
+                </lightning-layout-item>
+            </lightning-layout>
+                
+
+            <!-- Button -->
+            <lightning-layout multiple-rows horizontal-align="center" class="slds-m-around_small slds-size_1-of-1">
+                <lightning-layout-item>
+                    <lightning-button label="Submit" variant="brand" onclick={handleCreateAcc}></lightning-button> 
+                </lightning-layout-item>
+            </lightning-layout>
+                
+
+            </lightning-layout>
+        </lightning-layout-item>
+    </lightning-layout>
+
+    <!-- MULTI PAGE RENDERING -->
+     <lightning-layout horizontal-align="Center" class="slds-m-around_small">
+<lightning-layout-item>
+    <!-- <p>This is the content for the first temlate</p> -->
+    <lightning-button label="Go To Second View" onclick={handleNavigateSecond}></lightning-button>
+</lightning-layout-item>
+   </lightning-layout> 
+
+   <!-- INSERTED RECORD SHOW -->
+    <template if:true={isInserted}>
+        <h2 class="slds-text-heading_large slds-text-align_center">Client Profile</h2>
+
+        <lightning-layout horizontal-align="cennter" class=" slds-m-around_small">
+        <lightning-layout-item horizonntal-align="center" size="5" class="slds-box slds-m-aroung_small">
+            <lightning-icon icon-name="action:profile" alternative-text="Profile" title="Profile"></lightning-icon>
+
+            <h2 class="slds-text-heading_small">Client Added Successfully!</h2>
+            <p>First-Name :<strong>{clientRecord.First_Name__c}</strong></p>
+            <p>Midle-Name :<strong>{clientRecord.MiddleName__c}</strong></p>
+            <p>Last-Name :<strong>{clientRecord.Last_Name__c}</strong></p>
+            <p>Email :<strong>{clientRecord.Email_Id__c}</strong></p>
+            <p>Phone :<strong>{clientRecord.Phone__c}</strong></p>
+        </lightning-layout-item>
+    
+        </lightning-layout>
+    </template>
+
+    <template lwc:if={clients}>
+<lightning-datatable key-field="clientId" columns={column} data={clients}></lightning-datatable>
+    </template>
+    <template lwc:else>
+no result found
+    </template>
+    
+</template>
